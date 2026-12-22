@@ -127,18 +127,21 @@ main {
 
 .view-project-link {
     display: inline-block;
+    padding: 6px 16px;
+    border: 1px solid var(--text-main);
+    color: var(--text-main);
+    text-decoration: none;
     font-family: 'Jost', sans-serif;
     text-transform: uppercase;
-    letter-spacing: 2px;
-    font-size: 0.85rem;
-    border-bottom: 1px solid var(--text-main);
-    padding-bottom: 4px;
-    transition: opacity 0.3s ease;
+    letter-spacing: 1.5px;
+    font-size: 0.72rem;
+    transition: all 0.3s ease;
 }
 
-/* Only the text link fades on hover, the image stays full color */
-.project-card:hover .view-project-link {
-    opacity: 0.4; 
+/* Matches the Resume download button fill on hover */
+.view-project-link:hover {
+    background-color: var(--text-main);
+    color: var(--bg-color);
 }
 
 /* Single Image Container (Always on the right) */
