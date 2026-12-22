@@ -157,6 +157,11 @@ main {
     /* Removed the pale saturation filter so images pop normally */
 }
 
+.project-image-container img.agrobot-cover {
+    aspect-ratio: 9 / 10; /* Taller frame so the portrait electronics photo zooms out cleanly */
+    object-position: center 48%;
+}
+
 /* =========================================
    MINIMALIST FOOTER
    ========================================= */
@@ -287,8 +292,28 @@ footer p {
     gap: 40px; /* Space between stacked images */
 }
 
+.project-media-column figure {
+    margin: 0;
+}
+
 .project-media-column img {
+    display: block;
     width: 100%;
     height: auto;
     border: 1px solid #f0f0f0; /* Optional: adds a very faint border to hardware photos */
+}
+
+.project-media-column figcaption {
+    margin-top: 10px;
+    font-size: 0.85rem;
+    line-height: 1.5;
+    color: var(--text-muted);
+}
+
+.fig-label {
+    font-family: 'Jost', sans-serif;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    color: var(--text-main);
+    margin-right: 6px;
 }
