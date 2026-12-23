@@ -157,9 +157,140 @@ main {
     /* Removed the pale saturation filter so images pop normally */
 }
 
-.project-image-container img.agrobot-cover {
-    aspect-ratio: 9 / 10; /* Taller frame so the portrait electronics photo zooms out cleanly */
-    object-position: center 48%;
+.project-image-placeholder {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    background-color: #f4f4f4;
+    border: 1px solid #ececec;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* =========================================
+   SIDE PROJECTS: COMPACT 2-COLUMN GRID
+   ========================================= */
+.side-projects-section {
+    margin-top: 40px;
+    margin-bottom: 100px;
+    padding-top: 70px;
+    border-top: 1px solid #eaeaea;
+}
+
+.section-header {
+    margin-bottom: 45px;
+}
+
+.section-header h2 {
+    font-family: 'Jost', sans-serif;
+    font-size: 1.4rem;
+    font-weight: 200;
+    letter-spacing: 5px;
+    text-transform: uppercase;
+    color: var(--text-main);
+}
+
+.side-projects-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 55px 60px;
+}
+
+.side-project-card {
+    display: flex;
+    flex-direction: column;
+}
+
+.side-project-image {
+    width: 100%;
+    aspect-ratio: 16 / 10;
+    background-color: #f4f4f4;
+    border: 1px solid #ececec;
+    margin-bottom: 20px;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.side-project-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.photo-placeholder {
+    font-family: 'Jost', sans-serif;
+    font-size: 0.75rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: #aaaaaa;
+}
+
+.side-project-card h3 {
+    font-family: 'Jost', sans-serif;
+    font-size: 1.35rem;
+    font-weight: 300;
+    letter-spacing: 0.5px;
+    margin-bottom: 10px;
+    line-height: 1.3;
+    color: var(--text-main);
+}
+
+.side-project-card p {
+    font-size: 0.95rem;
+    line-height: 1.75;
+    color: var(--text-muted);
+}
+
+@media (max-width: 768px) {
+    .side-projects-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* =========================================
+   ABOUT PAGE LAYOUT
+   ========================================= */
+.about-content {
+    display: flex;
+    gap: 60px;
+    margin-bottom: 100px;
+    align-items: flex-start;
+}
+
+.about-text {
+    flex: 1.2;
+}
+
+.about-text p {
+    margin-bottom: 25px;
+    font-size: 1.1rem;
+    color: var(--text-muted);
+}
+
+.about-images {
+    flex: 0.6;
+    max-width: 100px;
+}
+
+.about-images img {
+    width: 100%;
+    height: auto;
+    display: block;
+    object-fit: cover;
+}
+
+@media (max-width: 768px) {
+    .about-content {
+        flex-direction: column;
+        gap: 40px;
+    }
+
+    .about-images {
+        max-width: 100%;
+    }
 }
 
 /* =========================================
@@ -296,7 +427,8 @@ footer p {
     margin: 0;
 }
 
-.project-media-column img {
+.project-media-column img,
+.project-media-column video {
     display: block;
     width: 100%;
     height: auto;
