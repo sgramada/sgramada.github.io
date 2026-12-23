@@ -33,7 +33,20 @@
 
             <!-- LEFT COLUMN: Project text -->
             <div class="project-text-column">
-                <!-- Add project headings and paragraphs here -->
+                <p>For this project, I built a closed-loop DC motor speed controller completely out of discrete analog and digital components, without using a microcontroller. The goal was to set and actively regulate the speed of a motor using hardware feedback, powered off a 5V rail (with -5V for the op-amps). The full circuit was broken down into five main blocks: LATCH and RESET pulse generators, an 8-bit counter and D-latch, an R-2R DAC, an optical encoder with a power BJT driver, and a PI error signal amplifier.</p>
+
+                <h3>Timing &amp; Pulse Generation</h3>
+                <p>The timing stage took a 5 Hz square wave from an Analog Discovery 3 (AD3) and fed it into a 74HC14AP hex Schmitt trigger inverter to generate our LATCH and RESET signals. Before building it, I characterized the chip&rsquo;s hysteresis on the oscilloscope, finding the switching thresholds at 1.85V and 3.088V. The LATCH signal was taken right after an inverter, while the RESET pulse had to be delayed so the D-latch had time to store the count. I used an 11 k&Omega; resistor and 1 nF capacitor to create an RC delay of 11.6 &micro;s, and then shortened the RESET pulse to about 0.5 &micro;s using a 47 pF capacitor so the counter only cleared once per cycle. I ran into a lot of trouble on this step because my pulse was coming out way too long, which I eventually traced back to a mislabeled capacitor bin.</p>
+
+                <h3>Counting, Latching &amp; DAC</h3>
+                <p>To measure the motor&rsquo;s speed, an optical encoder with a 10-hole chopping disc and phototransistor generated a clock pulse every time a hole passed through. An 8-bit binary counter (74HC393N) counted those pulses between resets, and an SN74HCT273 D-latch stored the final count on every LATCH pulse. Because the input and output pins on the D-latch were intermixed, I color-coded the wiring (green for inputs, orange for outputs) to keep the layout readable. I still managed to swap the MSB and LSB on one side of the chip during assembly and had to rewire it so the bits fed into the DAC in the right order.</p>
+                <p>The latched 8-bit count was converted into an analog voltage using an R-2R resistor ladder, followed by a uA741 op-amp configured as a unity-gain buffer to prevent the rest of the circuit from loading down the DAC. I verified the ladder by feeding it a binary pattern and checking for a clean 250 Hz sawtooth wave on the scope.</p>
+
+                <h3>PI Error Amplifier &amp; Motor Driver</h3>
+                <p>To close the loop, I built a proportional-integral (PI) error signal amplifier using another uA741 op-amp. This stage compared the analog voltage from the DAC against a target setpoint voltage adjusted with a 10 k&Omega; potentiometer. Using nodal analysis, I derived the output relationship to verify the proportional gain and integral accumulation before testing it with a square wave on the scope. The error amplifier&rsquo;s output drove an MJF122 NPN power BJT through a 22 k&Omega; base resistor (with a flyback diode across the motor), regulating the current through the motor until the measured speed matched the setpoint.</p>
+
+                <h3>Testing &amp; Results</h3>
+                <p>Once everything was wired together, it took over three hours of incremental debugging to get the full loop running. Going stage by stage with the oscilloscope and logic analyzer, I caught a handful of issues including motor leads plugged into the wrong breadboard row, a jumper wire cut slightly too short on the D-latch, and a burnt-out buffer op-amp. Once those were fixed, the DAC voltage tracked the setpoint voltage cleanly as I turned the potentiometer. Converting the latched counts to speed (RPM = Count &times; 30), the controller showed a strong linear response (R&sup2; = 0.983) from 0 up to a maximum speed of 3,690 RPM at around 2.45V.</p>
             </div>
 
             <!-- RIGHT COLUMN: Project photos -->

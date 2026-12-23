@@ -203,6 +203,7 @@ main {
 
 .side-project-image {
     width: 100%;
+    max-width: 440px;
     aspect-ratio: 16 / 10;
     background-color: #f4f4f4;
     border: 1px solid #ececec;
