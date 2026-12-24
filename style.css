@@ -272,8 +272,8 @@ main {
 }
 
 .about-images {
-    flex: 0.6;
-    max-width: 100px;
+    flex: 0 0 380px;
+    max-width: 100%;
 }
 
 .about-images img {
@@ -286,11 +286,14 @@ main {
 @media (max-width: 768px) {
     .about-content {
         flex-direction: column;
-        gap: 40px;
+        gap: 35px;
+        margin-bottom: 70px;
     }
 
     .about-images {
-        max-width: 100%;
+        flex: 0 0 auto;
+        width: 100%;
+        max-width: 380px;
     }
 }
 
@@ -449,4 +452,101 @@ footer p {
     letter-spacing: 1.5px;
     color: var(--text-main);
     margin-right: 6px;
+}
+
+/* =========================================
+   PHONE LAYOUT (ONLY UNDER 550px WIDE)
+   ========================================= */
+@media (max-width: 550px) {
+    main {
+        padding: 0 20px;
+    }
+
+    .sticky-nav {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 12px;
+        padding: 16px 20px;
+    }
+
+    .nav-links {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px 18px;
+    }
+
+    .nav-links a {
+        margin-left: 0;
+        font-size: 0.85rem;
+    }
+
+    .page-header {
+        margin-top: 40px;
+        margin-bottom: 35px;
+    }
+
+    .page-header h1 {
+        font-size: 2rem;
+        letter-spacing: 4px;
+    }
+
+    .project-card {
+        flex-direction: column-reverse;
+        align-items: stretch;
+        gap: 32px;
+        margin-bottom: 95px;
+    }
+
+    .project-text,
+    .project-image-container {
+        width: 100%;
+    }
+
+    .project-text h2 {
+        font-size: 1.65rem;
+    }
+
+    .project-split-layout {
+        flex-direction: column;
+        gap: 0;
+        margin-bottom: 60px;
+    }
+
+    .project-text-column,
+    .project-media-column {
+        display: contents;
+    }
+
+    .project-text-column > *,
+    .project-media-column > * {
+        order: var(--mob, 0);
+        width: 100%;
+    }
+
+    .project-text-column h3 {
+        font-size: 1.1rem;
+        margin-top: 28px;
+        margin-bottom: 12px;
+    }
+
+    .project-text-column p {
+        font-size: 1rem;
+        line-height: 1.7;
+        margin-bottom: 18px;
+    }
+
+    .project-media-column figure {
+        margin: 8px 0 28px 0;
+    }
+
+    .contact-links {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 12px 24px;
+    }
+
+    .contact-links a {
+        margin: 0;
+    }
 }

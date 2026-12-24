@@ -34,42 +34,42 @@
             
             <!-- LEFT COLUMN: All the text -->
             <div class="project-text-column">
-                <p>We placed 2nd out of 16 teams in an autonomous Mars Rover competition where each robot had a strict 2-minute run to complete as many tasks as possible. Our rover, &ldquo;Bucky,&rdquo; handled multiple jobs including locating hidden Teletubbies using YOLO machine vision, homing in on a covered solar panel, and assembling a habitat out of three difficult-to-grab pieces.</p>
-                <p>As the electrical lead on our four-person team, I also contributed to software and early mechanical design. I designed and built our 30V H-bridge motor drivers, the overall electrical architecture, the custom motherboard, and the IR breakout boards, and co-developed the competition state machine with our software lead.</p>
+                <p style="--mob: 1;">We placed 2nd out of 16 teams in an autonomous Mars Rover competition where each robot had a strict 2-minute run to complete as many tasks as possible. Our rover, &ldquo;Bucky,&rdquo; handled multiple jobs including locating hidden Teletubbies using YOLO machine vision, homing in on a covered solar panel, and assembling a habitat out of three difficult-to-grab pieces.</p>
+                <p style="--mob: 2;">As the electrical lead on our four-person team, I also contributed to software and early mechanical design. I designed and built our 30V H-bridge motor drivers, the overall electrical architecture, the custom motherboard, and the IR breakout boards, and co-developed the competition state machine with our software lead.</p>
 
-                <h3>4-DOF Arm</h3>
-                <p>Our robot&rsquo;s main feature was a 4-DOF arm with integrated wiring, smooth extension, and a mounted camera for machine vision. Two stepper motors drove the base, with a servo handling extension and clamping. To locate the habitat pieces, we mounted two LiDAR sensors on the corners of the claw, sweeping slowly past the target and indexing off the gap in the middle of the door in software. Because the LiDAR connectors frequently came loose during runs, we ultimately soldered the modules directly in place for reliability.</p>
+                <h3 style="--mob: 4;">4-DOF Arm</h3>
+                <p style="--mob: 5;">Our robot&rsquo;s main feature was a 4-DOF arm with integrated wiring, smooth extension, and a mounted camera for machine vision. Two stepper motors drove the base, with a servo handling extension and clamping. To locate the habitat pieces, we mounted two LiDAR sensors on the corners of the claw, sweeping slowly past the target and indexing off the gap in the middle of the door in software. Because the LiDAR connectors frequently came loose during runs, we ultimately soldered the modules directly in place for reliability.</p>
 
-                <h3>Motherboard &amp; Power</h3>
-                <p>While our machine vision algorithm ran on an attached Raspberry Pi, competition rules required the robot itself to be controlled by an ESP32. Pin management rapidly became an issue for us, so we grouped our IR sensors to conserve I/O. To organize the wiring and logic, I designed a custom motherboard in KiCad (printed by JLCPCB) that integrated our premade stepper drivers directly onto the board to save space. I created the footprints all by hand for practice.</p>
-                <p>Competition rules limited us to two LiPo batteries (15V and 7V). I dedicated the 15V pack strictly to the motors, while running both the servos and logic off the 7V pack through two separate regulated rails: a buck converter to handle high servo stall currents, and cascaded LDOs stepping down to 5V and 3.3V for a clean logic supply. Everything was tied together by using star grounding across the entire bot, with our &ldquo;parent ground&rdquo; located on the motherboard.</p>
+                <h3 style="--mob: 8;">Motherboard &amp; Power</h3>
+                <p style="--mob: 9;">While our machine vision algorithm ran on an attached Raspberry Pi, competition rules required the robot itself to be controlled by an ESP32. Pin management rapidly became an issue for us, so we grouped our IR sensors to conserve I/O. To organize the wiring and logic, I designed a custom motherboard in KiCad (printed by JLCPCB) that integrated our premade stepper drivers directly onto the board to save space. I created the footprints all by hand for practice.</p>
+                <p style="--mob: 10;">Competition rules limited us to two LiPo batteries (15V and 7V). I dedicated the 15V pack strictly to the motors, while running both the servos and logic off the 7V pack through two separate regulated rails: a buck converter to handle high servo stall currents, and cascaded LDOs stepping down to 5V and 3.3V for a clean logic supply. Everything was tied together by using star grounding across the entire bot, with our &ldquo;parent ground&rdquo; located on the motherboard.</p>
 
-                <h3>H-Bridge &amp; Drivetrain</h3>
-                <p>A lot of troubleshooting time went into the H-bridge circuits. One of our PCBs ended up with a ripped pad, which forced us to run a mix of protoboard and printed versions. Debugging these circuits gave us plenty of practice on the oscilloscope, running test waveforms through the boards to verify the outputs. Our robot used a two-wheel, rear-wheel-drive setup. The motors ran off roughly 20V, as we boosted our 15V battery and clamped it with capacitors to two different levels to drive the high side of the H-bridge. We also soldered additional capacitors onto the boards after the fact to make their performance more consistent.</p>
+                <h3 style="--mob: 13;">H-Bridge &amp; Drivetrain</h3>
+                <p style="--mob: 14;">A lot of troubleshooting time went into the H-bridge circuits. One of our PCBs ended up with a ripped pad, which forced us to run a mix of protoboard and printed versions. Debugging these circuits gave us plenty of practice on the oscilloscope, running test waveforms through the boards to verify the outputs. Our robot used a two-wheel, rear-wheel-drive setup. The motors ran off roughly 20V, as we boosted our 15V battery and clamped it with capacitors to two different levels to drive the high side of the H-bridge. We also soldered additional capacitors onto the boards after the fact to make their performance more consistent.</p>
 
-                <h3>Navigation &amp; Controls</h3>
-                <p>Our software stack was built around a state machine, using a PID controller for tape following. This allowed our robot to travel autonomously, and we frequently reindexed off specific tape markers to keep our positioning confidence high. We used four reflectance sensors: two on a single board, and two on separate boards placed off to the side to pick up those markers. Their wiring ran underneath the bot, and we extended the nose of &ldquo;Bucky&rdquo; to allow for better control.</p>
+                <h3 style="--mob: 15;">Navigation &amp; Controls</h3>
+                <p style="--mob: 16;">Our software stack was built around a state machine, using a PID controller for tape following. This allowed our robot to travel autonomously, and we frequently reindexed off specific tape markers to keep our positioning confidence high. We used four reflectance sensors: two on a single board, and two on separate boards placed off to the side to pick up those markers. Their wiring ran underneath the bot, and we extended the nose of &ldquo;Bucky&rdquo; to allow for better control.</p>
             </div>
 
             <!-- RIGHT COLUMN: The assortment of images -->
             <div class="project-media-column">
-                <figure>
+                <figure style="--mob: 3;">
                     <img src="First_Page_Media/BUCKY.jpg" alt="Autonomous Mars Rover Bucky">
                     <figcaption><span class="fig-label">Fig. 1 &mdash;</span>Bucky, our 2nd place autonomous Mars rover.</figcaption>
                 </figure>
-                <figure>
+                <figure style="--mob: 6;">
                     <img src="RobotSummerMedia/4DOFArm.jpg" alt="4-DOF robotic arm on the test bench with oscilloscope and custom PCBs">
                     <figcaption><span class="fig-label">Fig. 2 &mdash;</span>4-DOF arm on the test bench alongside custom PCBs and oscilloscope.</figcaption>
                 </figure>
-                <figure>
+                <figure style="--mob: 7;">
                     <img src="RobotSummerMedia/ClawGripper.jpg" alt="Claw gripper with corner-mounted LiDAR sensors aligned with habitat pieces">
                     <figcaption><span class="fig-label">Fig. 3 &mdash;</span>Claw gripper with corner-mounted LiDAR sensors aligning to habitat pieces.</figcaption>
                 </figure>
-                <figure>
+                <figure style="--mob: 11;">
                     <img src="RobotSummerMedia/Motherboard.png" alt="KiCad schematic of the custom ESP32 motherboard and power distribution">
                     <figcaption><span class="fig-label">Fig. 4 &mdash;</span>KiCad schematic for the custom ESP32 motherboard and regulated power rails.</figcaption>
                 </figure>
-                <figure>
+                <figure style="--mob: 12;">
                     <img src="RobotSummerMedia/Wiring.jpg" alt="Wired custom motherboard, stepper drivers, buck converter, and chassis harnesses">
                     <figcaption><span class="fig-label">Fig. 5 &mdash;</span>Wired motherboard with integrated stepper drivers, buck converter, and chassis harness.</figcaption>
                 </figure>
@@ -82,7 +82,7 @@
     <footer id="contact">
         <p>Please reach out.</p>
         <div class="contact-links">
-            <a href="mailto:samgramada@gmail.com">Email</a>
+            <a href="mailto:samgramada@gmail.com">samgramada@gmail.com</a>
             <a href="https://www.linkedin.com/in/samgramada" target="_blank">LinkedIn</a>
             <a href="tel:+12502165951">Phone</a>
         </div>

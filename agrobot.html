@@ -33,40 +33,40 @@
 
             <!-- LEFT COLUMN: Project text -->
             <div class="project-text-column">
-                <p>As a member of the UBC Agrobot mechatronics team, I helped develop standalone systems for autonomous farming. Our subteam built two different systems: a belt driven laser weeding device for our larger robot and a custom linear motion herbicide dispensing system for our fast-deploy Gen 3 bot. I was initially on the laser weeding system and CADed the belt tensioner and a mounting system before moving to a larger role on the herbicide system. There I designed the end effector modules, electrical architecture and did all our fluid calculations.</p>
+                <p style="--mob: 1;">As a member of the UBC Agrobot mechatronics team, I helped develop standalone systems for autonomous farming. Our subteam built two different systems: a belt driven laser weeding device for our larger robot and a custom linear motion herbicide dispensing system for our fast-deploy Gen 3 bot. I was initially on the laser weeding system and CADed the belt tensioner and a mounting system before moving to a larger role on the herbicide system. There I designed the end effector modules, electrical architecture and did all our fluid calculations.</p>
 
-                <h3>Linear Motion &amp; End Modules</h3>
-                <p>For the herbicide system, we decided to build our own linear actuator from scratch instead of buying one to keep our costs down and learn how it actually works. Our final assembly was mounted to the top of Gen 3 and designed to extend herbicide dispensers off both sides. For the motion, we used two lead screws driven each by NEMA 17 stepper motors and to keep it stable everything was mounted to linear rails. At both ends we included limit switches so we had more precise positional data.</p>
-                <p>Each dispensing end effector consisted of two main assemblies. The first mounted directly to the linear rail and housed a 20kg yaw servo alongside a small camera underneath. I overbuilt this housing to protect our camera, as it was the most expensive component. The second assembly was bolted into the servo and had a small overhang to handle any reactionary torques. This module was itself two parts, using a dovetail attachment to hold the check-valve nozzle which was responsible for the dispensing. After running into weight issues with the cantilevered arm, I used SolidWorks mass-reduction features to cut 70% of the 3D-printed weight while remaining rigid.</p>
+                <h3 style="--mob: 3;">Linear Motion &amp; End Modules</h3>
+                <p style="--mob: 4;">For the herbicide system, we decided to build our own linear actuator from scratch instead of buying one to keep our costs down and learn how it actually works. Our final assembly was mounted to the top of Gen 3 and designed to extend herbicide dispensers off both sides. For the motion, we used two lead screws driven each by NEMA 17 stepper motors and to keep it stable everything was mounted to linear rails. At both ends we included limit switches so we had more precise positional data.</p>
+                <p style="--mob: 5;">Each dispensing end effector consisted of two main assemblies. The first mounted directly to the linear rail and housed a 20kg yaw servo alongside a small camera underneath. I overbuilt this housing to protect our camera, as it was the most expensive component. The second assembly was bolted into the servo and had a small overhang to handle any reactionary torques. This module was itself two parts, using a dovetail attachment to hold the check-valve nozzle which was responsible for the dispensing. After running into weight issues with the cantilevered arm, I used SolidWorks mass-reduction features to cut 70% of the 3D-printed weight while remaining rigid.</p>
 
-                <h3>Electrical System</h3>
-                <p>The electrical system was controlled by an ESP32 on our 2-layered PCB. Because space was not a major constraint on the Gen 3 frame, I prioritized reliability and ease of debugging over board density. Since the bot would operate on bumpy and uneven terrain, I optoisolated the motor drivers to prevent spikes and added debouncing to all our limit switches to prevent false positives from vibrations. I also populated the board with bulk and decoupling capacitors to filter out most possible noise from the robot&rsquo;s shared main power supply.</p>
+                <h3 style="--mob: 7;">Electrical System</h3>
+                <p style="--mob: 8;">The electrical system was controlled by an ESP32 on our 2-layered PCB. Because space was not a major constraint on the Gen 3 frame, I prioritized reliability and ease of debugging over board density. Since the bot would operate on bumpy and uneven terrain, I optoisolated the motor drivers to prevent spikes and added debouncing to all our limit switches to prevent false positives from vibrations. I also populated the board with bulk and decoupling capacitors to filter out most possible noise from the robot&rsquo;s shared main power supply.</p>
 
-                <h3>Fluid System</h3>
-                <p>The herbicide dispenser was my first time designing an actual fluid system. Since I was taking fluid mechanics at the time, I handled all the needed calculations for our bot including the tank pressure, head loss and the speccing of our pump. The system ran off a 10-liter tank fitted with a check valve to maintain pressure and a pool cap for refilling. We routed standard 1/2-inch nylon tubing from the tank through a pump I specced, split it at a T-junction and then finally ran it out to both nozzles. All the ends were sealed with epoxy and secured the joints with hose clamps. To size the pump, I found the friction losses along the tubing through an experiment and summed the standard minor loss coefficients from our course textbook, then applying a factor of safety of 2 to guarantee consistent flow at the nozzles.</p>
+                <h3 style="--mob: 12;">Fluid System</h3>
+                <p style="--mob: 13;">The herbicide dispenser was my first time designing an actual fluid system. Since I was taking fluid mechanics at the time, I handled all the needed calculations for our bot including the tank pressure, head loss and the speccing of our pump. The system ran off a 10-liter tank fitted with a check valve to maintain pressure and a pool cap for refilling. We routed standard 1/2-inch nylon tubing from the tank through a pump I specced, split it at a T-junction and then finally ran it out to both nozzles. All the ends were sealed with epoxy and secured the joints with hose clamps. To size the pump, I found the friction losses along the tubing through an experiment and summed the standard minor loss coefficients from our course textbook, then applying a factor of safety of 2 to guarantee consistent flow at the nozzles.</p>
             </div>
 
             <!-- RIGHT COLUMN: Project photos -->
             <div class="project-media-column">
-                <figure>
+                <figure style="--mob: 2;">
                     <video autoplay loop muted playsinline controls>
                         <source src="AgrobotMedia/LaserWeedingVideo.mp4" type="video/mp4">
                     </video>
                     <figcaption><span class="fig-label">Fig. 1 &mdash;</span>Belt-driven laser weeding gantry during bench testing.</figcaption>
                 </figure>
-                <figure>
+                <figure style="--mob: 6;">
                     <img src="AgrobotMedia/EndAttatchment.jpg" alt="3D-printed herbicide dispensing end effector module">
                     <figcaption><span class="fig-label">Fig. 2 &mdash;</span>3D-printed herbicide dispensing end effector assembly with servo mount and dovetail attachment.</figcaption>
                 </figure>
-                <figure>
+                <figure style="--mob: 9;">
                     <img src="AgrobotMedia/AgrobotPCBSchematic.jpg" alt="KiCad schematic of the ESP32 herbicide control PCB">
                     <figcaption><span class="fig-label">Fig. 3 &mdash;</span>KiCad schematic for the ESP32 controller with optoisolated stepper drivers, switch debouncers, and relay outputs.</figcaption>
                 </figure>
-                <figure>
+                <figure style="--mob: 10;">
                     <img src="AgrobotMedia/AgrobotPCB.jpg" alt="2-layer PCB layout for the herbicide dispensing system">
                     <figcaption><span class="fig-label">Fig. 4 &mdash;</span>2-layer KiCad PCB layout for the Gen 3 control board.</figcaption>
                 </figure>
-                <figure>
+                <figure style="--mob: 11;">
                     <img src="AgrobotMedia/InitialHerbicide.jpg" alt="Initial herbicide control box prototype with relays and microcontroller">
                     <figcaption><span class="fig-label">Fig. 5 &mdash;</span>Initial control box prototype with microcontroller, terminal blocks, and relay bank.</figcaption>
                 </figure>
@@ -79,7 +79,7 @@
     <footer id="contact">
         <p>Please reach out.</p>
         <div class="contact-links">
-            <a href="mailto:samgramada@gmail.com">Email</a>
+            <a href="mailto:samgramada@gmail.com">samgramada@gmail.com</a>
             <a href="https://www.linkedin.com/in/samgramada" target="_blank">LinkedIn</a>
             <a href="tel:+12502165951">Phone</a>
         </div>

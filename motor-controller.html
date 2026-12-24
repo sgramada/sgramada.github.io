@@ -33,57 +33,57 @@
 
             <!-- LEFT COLUMN: Project text -->
             <div class="project-text-column">
-                <p>For this project, I built a closed-loop DC motor speed controller completely out of discrete analog and digital components, without using a microcontroller. The goal was to set and actively regulate the speed of a motor using hardware feedback, powered off a 5V rail (with -5V for the op-amps). The full circuit was broken down into five main blocks: LATCH and RESET pulse generators, an 8-bit counter and D-latch, an R-2R DAC, an optical encoder with a power BJT driver, and a PI error signal amplifier.</p>
+                <p style="--mob: 1;">For this project, I built a closed-loop DC motor speed controller completely out of discrete analog and digital components, without using a microcontroller. The goal was to set and actively regulate the speed of a motor using hardware feedback, powered off a 5V rail (with -5V for the op-amps). The full circuit was broken down into five main blocks: LATCH and RESET pulse generators, an 8-bit counter and D-latch, an R-2R DAC, an optical encoder with a power BJT driver, and a PI error signal amplifier.</p>
 
-                <h3>Timing &amp; Pulse Generation</h3>
-                <p>The timing stage took a 5 Hz square wave from an Analog Discovery 3 (AD3) and fed it into a 74HC14AP hex Schmitt trigger inverter to generate our LATCH and RESET signals. Before building it, I characterized the chip&rsquo;s hysteresis on the oscilloscope, finding the switching thresholds at 1.85V and 3.088V. The LATCH signal was taken right after an inverter, while the RESET pulse had to be delayed so the D-latch had time to store the count. I used an 11 k&Omega; resistor and 1 nF capacitor to create an RC delay of 11.6 &micro;s, and then shortened the RESET pulse to about 0.5 &micro;s using a 47 pF capacitor so the counter only cleared once per cycle. I ran into a lot of trouble on this step because my pulse was coming out way too long, which I eventually traced back to a mislabeled capacitor bin.</p>
+                <h3 style="--mob: 4;">Timing &amp; Pulse Generation</h3>
+                <p style="--mob: 5;">The timing stage took a 5 Hz square wave from an Analog Discovery 3 (AD3) and fed it into a 74HC14AP hex Schmitt trigger inverter to generate our LATCH and RESET signals. Before building it, I characterized the chip&rsquo;s hysteresis on the oscilloscope, finding the switching thresholds at 1.85V and 3.088V. The LATCH signal was taken right after an inverter, while the RESET pulse had to be delayed so the D-latch had time to store the count. I used an 11 k&Omega; resistor and 1 nF capacitor to create an RC delay of 11.6 &micro;s, and then shortened the RESET pulse to about 0.5 &micro;s using a 47 pF capacitor so the counter only cleared once per cycle. I ran into a lot of trouble on this step because my pulse was coming out way too long, which I eventually traced back to a mislabeled capacitor bin.</p>
 
-                <h3>Counting, Latching &amp; DAC</h3>
-                <p>To measure the motor&rsquo;s speed, an optical encoder with a 10-hole chopping disc and phototransistor generated a clock pulse every time a hole passed through. An 8-bit binary counter (74HC393N) counted those pulses between resets, and an SN74HCT273 D-latch stored the final count on every LATCH pulse. Because the input and output pins on the D-latch were intermixed, I color-coded the wiring (green for inputs, orange for outputs) to keep the layout readable. I still managed to swap the MSB and LSB on one side of the chip during assembly and had to rewire it so the bits fed into the DAC in the right order.</p>
-                <p>The latched 8-bit count was converted into an analog voltage using an R-2R resistor ladder, followed by a uA741 op-amp configured as a unity-gain buffer to prevent the rest of the circuit from loading down the DAC. I verified the ladder by feeding it a binary pattern and checking for a clean 250 Hz sawtooth wave on the scope.</p>
+                <h3 style="--mob: 8;">Counting, Latching &amp; DAC</h3>
+                <p style="--mob: 9;">To measure the motor&rsquo;s speed, an optical encoder with a 10-hole chopping disc and phototransistor generated a clock pulse every time a hole passed through. An 8-bit binary counter (74HC393N) counted those pulses between resets, and an SN74HCT273 D-latch stored the final count on every LATCH pulse. Because the input and output pins on the D-latch were intermixed, I color-coded the wiring (green for inputs, orange for outputs) to keep the layout readable. I still managed to swap the MSB and LSB on one side of the chip during assembly and had to rewire it so the bits fed into the DAC in the right order.</p>
+                <p style="--mob: 11;">The latched 8-bit count was converted into an analog voltage using an R-2R resistor ladder, followed by a uA741 op-amp configured as a unity-gain buffer to prevent the rest of the circuit from loading down the DAC. I verified the ladder by feeding it a binary pattern and checking for a clean 250 Hz sawtooth wave on the scope.</p>
 
-                <h3>PI Error Amplifier &amp; Motor Driver</h3>
-                <p>To close the loop, I built a proportional-integral (PI) error signal amplifier using another uA741 op-amp. This stage compared the analog voltage from the DAC against a target setpoint voltage adjusted with a 10 k&Omega; potentiometer. Using nodal analysis, I derived the output relationship to verify the proportional gain and integral accumulation before testing it with a square wave on the scope. The error amplifier&rsquo;s output drove an MJF122 NPN power BJT through a 22 k&Omega; base resistor (with a flyback diode across the motor), regulating the current through the motor until the measured speed matched the setpoint.</p>
+                <h3 style="--mob: 13;">PI Error Amplifier &amp; Motor Driver</h3>
+                <p style="--mob: 14;">To close the loop, I built a proportional-integral (PI) error signal amplifier using another uA741 op-amp. This stage compared the analog voltage from the DAC against a target setpoint voltage adjusted with a 10 k&Omega; potentiometer. Using nodal analysis, I derived the output relationship to verify the proportional gain and integral accumulation before testing it with a square wave on the scope. The error amplifier&rsquo;s output drove an MJF122 NPN power BJT through a 22 k&Omega; base resistor (with a flyback diode across the motor), regulating the current through the motor until the measured speed matched the setpoint.</p>
 
-                <h3>Testing &amp; Results</h3>
-                <p>Once everything was wired together, it took over three hours of incremental debugging to get the full loop running. Going stage by stage with the oscilloscope and logic analyzer, I caught a handful of issues including motor leads plugged into the wrong breadboard row, a jumper wire cut slightly too short on the D-latch, and a burnt-out buffer op-amp. Once those were fixed, the DAC voltage tracked the setpoint voltage cleanly as I turned the potentiometer. Converting the latched counts to speed (RPM = Count &times; 30), the controller showed a strong linear response (R&sup2; = 0.983) from 0 up to a maximum speed of 3,690 RPM at around 2.45V.</p>
+                <h3 style="--mob: 17;">Testing &amp; Results</h3>
+                <p style="--mob: 18;">Once everything was wired together, it took over three hours of incremental debugging to get the full loop running. Going stage by stage with the oscilloscope and logic analyzer, I caught a handful of issues including motor leads plugged into the wrong breadboard row, a jumper wire cut slightly too short on the D-latch, and a burnt-out buffer op-amp. Once those were fixed, the DAC voltage tracked the setpoint voltage cleanly as I turned the potentiometer. Converting the latched counts to speed (RPM = Count &times; 30), the controller showed a strong linear response (R&sup2; = 0.983) from 0 up to a maximum speed of 3,690 RPM at around 2.45V.</p>
             </div>
 
             <!-- RIGHT COLUMN: Project photos -->
             <div class="project-media-column">
-                <figure>
+                <figure style="--mob: 2;">
                     <img src="MotorController/WholeWiringDiagram.jpg" alt="Complete closed-loop motor speed controller breadboard circuit">
                     <figcaption><span class="fig-label">Fig. 1 &mdash;</span>Complete discrete breadboard build with optical encoder and motor mount.</figcaption>
                 </figure>
-                <figure>
+                <figure style="--mob: 3;">
                     <img src="MotorController/WholeCircuitSchematic.png" alt="Full circuit schematic of the closed-loop motor speed controller">
                     <figcaption><span class="fig-label">Fig. 2 &mdash;</span>Full system schematic: timing logic, 8-bit counter, D-latch, R-2R DAC, PI amplifier, and BJT driver.</figcaption>
                 </figure>
-                <figure>
+                <figure style="--mob: 6;">
                     <img src="MotorController/Schmitt.png" alt="74HC14AP Schmitt trigger hysteresis oscilloscope plot">
                     <figcaption><span class="fig-label">Fig. 3 &mdash;</span>74HC14AP Schmitt trigger hysteresis curve showing 1.85V and 3.088V switching thresholds.</figcaption>
                 </figure>
-                <figure>
+                <figure style="--mob: 7;">
                     <img src="MotorController/Delay.png" alt="11.6 microsecond RC delay waveform on oscilloscope">
                     <figcaption><span class="fig-label">Fig. 4 &mdash;</span>11.6 &micro;s RC delay separating the LATCH and RESET pulses.</figcaption>
                 </figure>
-                <figure>
+                <figure style="--mob: 10;">
                     <img src="MotorController/D-LatchDrawing.jpg" alt="Color-coded SN74HCT273 D-latch breadboard wiring diagram">
                     <figcaption><span class="fig-label">Fig. 5 &mdash;</span>Color-coded SN74HCT273 D-latch wiring (green inputs, orange outputs) feeding the R-2R ladder.</figcaption>
                 </figure>
-                <figure>
+                <figure style="--mob: 12;">
                     <img src="MotorController/DACOutput.png" alt="R-2R DAC 250 Hz sawtooth verification waveform">
                     <figcaption><span class="fig-label">Fig. 6 &mdash;</span>R-2R DAC verification showing a 250 Hz sawtooth output on the oscilloscope.</figcaption>
                 </figure>
-                <figure>
+                <figure style="--mob: 15;">
                     <img src="MotorController/ErrorDerivation.jpg" alt="Nodal analysis derivation of the uA741 PI error amplifier">
                     <figcaption><span class="fig-label">Fig. 7 &mdash;</span>Nodal analysis derivation for the uA741 PI error signal amplifier.</figcaption>
                 </figure>
-                <figure>
+                <figure style="--mob: 16;">
                     <img src="MotorController/ErrorSignal.png" alt="PI error amplifier square-wave test response">
                     <figcaption><span class="fig-label">Fig. 8 &mdash;</span>PI error amplifier square-wave step response captured on the scope.</figcaption>
                 </figure>
-                <figure>
+                <figure style="--mob: 19;">
                     <img src="MotorController/RPMGraph.png" alt="Plot of set voltage versus motor RPM showing R squared equals 0.983">
                     <figcaption><span class="fig-label">Fig. 9 &mdash;</span>Set voltage vs. motor speed showing linear regulation (R&sup2; = 0.983) up to 3,690 RPM.</figcaption>
                 </figure>
@@ -96,7 +96,7 @@
     <footer id="contact">
         <p>Please reach out.</p>
         <div class="contact-links">
-            <a href="mailto:samgramada@gmail.com">Email</a>
+            <a href="mailto:samgramada@gmail.com">samgramada@gmail.com</a>
             <a href="https://www.linkedin.com/in/samgramada" target="_blank">LinkedIn</a>
             <a href="tel:+12502165951">Phone</a>
         </div>
